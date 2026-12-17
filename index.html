@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petr Čížek – stavební rozpočty</title>
+<meta name="description" content="Petr Čížek, Linhartice – stavební rozpočty pozemních a liniových staveb a inženýrských sítí v programu RTS, zajištění projekční činnosti a inženýringu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#55606b,#a3adb7);
+--line:light-dark(#dfe3e7,#2a3138);--y:#ffd84a;--yink:#101418;--slate:light-dark(#f2f4f6,#181e24);--sl:light-dark(#3c4650,#7d8a96)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.015em}
+h3{font-size:19px;line-height:1.25}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:none}
+.logo{font-weight:800;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo i{width:28px;height:28px;background:var(--y);display:inline-block;clip-path:polygon(50% 0,100% 42%,100% 100%,0 100%,0 42%)}
+nav a:not(.logo):not(.btn){text-decoration:none;color:var(--mute);font-weight:500}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;border-radius:4px}
+.btn.y{background:var(--y);color:var(--yink)}
+.btn.o{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+@media(max-width:640px){nav .links{display:none}}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin:20px 0 28px;max-width:34em}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.pic{background:var(--y);border-radius:6px;padding:clamp(16px,3vw,32px);color:var(--yink)}
+.pic svg{display:block;width:100%;height:auto}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--ink);margin-top:clamp(36px,5vw,64px)}
+.facts div{padding:18px 18px 0 0}
+.facts b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;line-height:1.1}
+.facts span{color:var(--mute);font-size:15px}
+@media(max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:36px}
+.head p{color:var(--mute)}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.svc article{padding:26px 24px 28px 0;border-bottom:1px solid var(--line)}
+.svc article p{color:var(--mute);margin-top:10px}
+.svc article small{display:block;margin-top:14px;font-weight:700;font-size:14px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--slate)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{list-style:none;background:var(--bg);padding:22px;border-radius:6px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--y);color:var(--yink);font-weight:800;margin-bottom:16px}
+.steps li p{color:var(--mute);margin-top:8px;font-size:15px}
+.steps{padding:0;margin:0}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.who .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.who p{margin-top:16px;color:var(--mute)}
+.who ul{margin:0;padding:0;list-style:none;border-top:3px solid var(--ink)}
+.who li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}
+.who li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;background:var(--y);outline:1px solid var(--yink)}
+@media(max-width:760px){.who .in{grid-template-columns:minmax(0,1fr)}}
+.contact{background:var(--y);color:var(--yink)}
+.contact .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.contact p.lead{margin-top:16px;font-size:18px;max-width:30em}
+.card{background:#fff;color:#101418;border-radius:6px;padding:clamp(20px,3vw,32px)}
+.card dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px}
+.card dt{color:#55606b}
+.card dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.card .btn{margin-top:24px;background:#101418;color:#fff}
+.note{font-size:13px;margin-top:14px;opacity:.75}
+@media(max-width:760px){.contact .in{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="logo" href="#uvod"><i></i>Petr Čížek · rozpočty staveb</a>
+  <span class="links" style="display:flex;gap:20px;flex-wrap:wrap">
+    <a href="#sluzby">Služby</a><a href="#postup">Postup</a><a href="#o-mne">O mně</a>
+  </span>
+  <a class="btn y" href="#kontakt">Poptat rozpočet</a>
+</div></nav>
+
+<header class="band hero" id="uvod"><div class="in">
+  <div>
+    <h1>Stavební rozpočty, projekt a inženýring z jedné ruky</h1>
+    <p class="lead">Zpracuji stavební rozpočet pozemní nebo liniové stavby či inženýrských sítí v programu RTS podle aktuálně platné cenové soustavy. Zajistím také projektovou dokumentaci a inženýring, tedy vyřízení potřebných povolení.</p>
+    <div class="acts">
+      <a class="btn" href="#kontakt">Poslat projekt k nacenění</a>
+      <a class="btn o" href="#sluzby">Co umím</a>
+    </div>
+  </div>
+  <div class="pic" aria-label="Kresba rodinného domu s rozpočtovou tabulkou">
+    <svg viewBox="0 0 560 400" role="img">
+      <title>Rodinný dům a ukázka rozpočtu</title>
+      <!-- výkres domu -->
+      <g stroke="#101418" stroke-width="2.5" fill="none" stroke-linejoin="round">
+        <path d="M40 330 L40 190 L150 105 L260 190 L260 330 Z" fill="#fff"/>
+        <path d="M150 105 L260 190 L260 330 L150 330 Z" fill="#101418" fill-opacity=".08" stroke="none"/>
+        <path d="M24 202 L150 96 L276 202" stroke-width="5"/>
+        <rect x="70" y="220" width="50" height="44" fill="#ffd84a"/>
+        <line x1="95" y1="220" x2="95" y2="264"/>
+        <rect x="180" y="250" width="46" height="80" fill="#fff"/>
+        <circle cx="218" cy="292" r="3" fill="#101418"/>
+        <line x1="10" y1="330" x2="300" y2="330" stroke-width="4"/>
+      </g>
+      <g fill="#101418" fill-opacity=".18"><path d="M10 334 h290 v10 h-290z"/></g>
+      <!-- kóty -->
+      <g stroke="#101418" stroke-width="1.5">
+        <line x1="40" y1="362" x2="260" y2="362"/>
+        <line x1="40" y1="354" x2="40" y2="370"/><line x1="260" y1="354" x2="260" y2="370"/>
+        <line x1="286" y1="105" x2="286" y2="330"/>
+        <line x1="278" y1="105" x2="294" y2="105"/><line x1="278" y1="330" x2="294" y2="330"/>
+      </g>
+      <g font-family="Manrope,sans-serif" font-size="14" font-weight="700" fill="#101418">
+        <text x="150" y="386" text-anchor="middle">12 000</text>
+        <text x="300" y="222" transform="rotate(90 300 222)" text-anchor="middle">7 800</text>
+      </g>
+      <!-- rozpočtový list -->
+      <g>
+        <rect x="318" y="40" width="226" height="300" rx="6" fill="#101418" fill-opacity=".18" transform="translate(6 6)"/>
+        <rect x="318" y="40" width="226" height="300" rx="6" fill="#fff" stroke="#101418" stroke-width="2"/>
+        <text x="336" y="72" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#101418">Rekapitulace</text>
+        <g font-family="Manrope,sans-serif" font-size="12.5" fill="#101418">
+          <text x="336" y="104">Zemní práce</text><rect x="336" y="110" width="40" height="7" fill="#101418"/>
+          <text x="336" y="138">Základy</text><rect x="336" y="144" width="78" height="7" fill="#101418"/>
+          <text x="336" y="172">Svislé konstrukce</text><rect x="336" y="178" width="150" height="7" fill="#101418"/>
+          <text x="336" y="206">Střecha</text><rect x="336" y="212" width="112" height="7" fill="#101418"/>
+          <text x="336" y="240">Úpravy povrchů</text><rect x="336" y="246" width="96" height="7" fill="#101418"/>
+          <text x="336" y="274">Instalace</text><rect x="336" y="280" width="128" height="7" fill="#101418"/>
+        </g>
+        <line x1="336" y1="302" x2="526" y2="302" stroke="#101418" stroke-width="2"/>
+        <rect x="336" y="310" width="190" height="20" fill="#ffd84a"/>
+        <text x="342" y="325" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#101418">Celkem bez DPH</text>
+      </g>
+    </svg>
+  </div>
+</div>
+<div class="in facts">
+  <div><b>Od roku 2019</b><span>praxe ve stavebním rozpočtování</span></div>
+  <div><b>Program RTS</b><span>aktuálně platná cenová soustava</span></div>
+  <div><b>Pozemní i liniové</b><span>stavby a inženýrské sítě</span></div>
+</div>
+</header>
+
+<section class="band" id="sluzby"><div class="in">
+  <div class="head">
+    <h2>Služby</h2>
+    <p>Pro stavebníky, investory, obce, projektanty i stavební firmy.</p>
+  </div>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band alt" id="postup"><div class="in">
+  <div class="head">
+    <h2>Jak spolupráce probíhá</h2>
+    <p>Stačí poslat projektovou dokumentaci nebo popsat záměr. Cenu a termín domluvíme předem, ještě než začnu pracovat.</p>
+  </div>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section class="band who" id="o-mne"><div class="in">
+  <div>
+    <h2>O mně</h2>
+    <p>Jmenuji se Petr Čížek a stavebním rozpočtům se věnuji od roku 2019. Zpracovávám rozpočty pozemních staveb, liniových staveb a inženýrských sítí v programu RTS. Kromě rozpočtů zajišťuji i projekční činnost a inženýring, takže se na mě můžete obrátit od přípravy projektu až po vyřízení povolení.</p>
+  </div>
+  <ul id="why"></ul>
+</div></section>
+
+<section class="band contact" id="kontakt"><div class="in">
+  <div>
+    <h2>Pošlete mi projekt k nacenění</h2>
+    <p class="lead">Napište, o jakou stavbu jde, a přiložte projektovou dokumentaci. Ozvu se s cenou a termínem zpracování.</p>
+  </div>
+  <div class="card">
+    <dl>
+      <dt>Jméno</dt><dd>Petr Čížek</dd>
+      <dt>Telefon</dt><dd><a href="tel:+420739187272">+420 739 187 272</a></dd>
+      <dt>E-mail</dt><dd><a href="mailto:cizek007@seznam.cz">cizek007@seznam.cz</a></dd>
+      <dt>Adresa</dt><dd>Linhartice 250<br>571 01 Linhartice</dd>
+      <dt>IČO</dt><dd>08438579</dd>
+    </dl>
+    <a class="btn" href="mailto:cizek007@seznam.cz?subject=Popt%C3%A1vka%20rozpo%C4%8Dtu">Napsat e-mail</a>
+  </div>
+</div></section>
+
+<footer><div class="in">
+  <span>Petr Čížek · Linhartice 250, 571 01 Linhartice · IČO 08438579 · Fyzická osoba podnikající dle živnostenského zákona</span>
+  <a href="#uvod">Nahoru</a>
+</div></footer>
+
+<script>
+{
+const svc=[
+  ['Pozemní stavby','Rozpočty rodinných a bytových domů, občanských, průmyslových a zemědělských staveb, novostaveb i rekonstrukcí.','Položkový rozpočet, výkaz výměr'],
+  ['Liniové stavby','Rozpočty komunikací, chodníků, parkovišť a dalších liniových staveb.','Položkový rozpočet, výkaz výměr'],
+  ['Inženýrské sítě','Rozpočty vodovodů, kanalizací, plynovodů, elektro přípojek a dalších sítí technické infrastruktury.','Položkový rozpočet, výkaz výměr'],
+  ['Projekční činnost','Zajištění projektové dokumentace pro vaši stavbu ve spolupráci s projektanty.','Od studie po prováděcí projekt'],
+  ['Inženýring','Zajištění vyjádření dotčených orgánů a správců sítí a vyřízení povolení stavby.','Projednání a povolení'],
+  ['Program RTS','Rozpočty zpracovávám v programu RTS podle aktuálně platné cenové soustavy.','Dohledatelné a porovnatelné ceny']
+];
+const steps=[
+  ['Pošlete podklady','Projektovou dokumentaci, nebo jen popis záměru, pokud potřebujete i projekt.'],
+  ['Cena a termín','Domluvíme rozsah, cenu a termín zpracování.'],
+  ['Zpracování','Připravím rozpočet, případně zajistím projekt a inženýring, a průběžně se doptám na nejasnosti.'],
+  ['Předání','Předám hotový rozpočet nebo dokumentaci a vysvětlím, z čeho se cena skládá.']
+];
+const why=[
+  'Praxe ve stavebním rozpočtování od roku 2019.',
+  'Rozpočty v programu RTS podle aktuálně platné cenové soustavy.',
+  'Pozemní stavby, liniové stavby i inženýrské sítě.',
+  'Rozpočet, projekt i inženýring zajistím na jednom místě.'
+];
+document.getElementById('svc').innerHTML=svc.map(([h,p,s])=>`<article><h3>${h}</h3><p>${p}</p><small>${s}</small></article>`).join('');
+document.getElementById('steps').innerHTML=steps.map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join('');
+document.getElementById('why').innerHTML=why.map(t=>`<li>${t}</li>`).join('');
+}
+</script>
+</body>
+</html>

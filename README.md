@@ -1,1 +1,3 @@
-# stavby-rozpocty.github.io
+# Petr Čížek – stavební rozpočty
+
+Webové stránky na adrese https://stavby-rozpocty.github.io

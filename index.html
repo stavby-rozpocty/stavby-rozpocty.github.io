@@ -12,12 +12,12 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#55606b,#a3adb7);
---line:light-dark(#dfe3e7,#2a3138);--y:#ffd84a;--yink:#101418;--slate:light-dark(#f2f4f6,#181e24);--sl:light-dark(#3c4650,#7d8a96)}
+--line:light-dark(#dfe3e7,#2a3138);--y:#ffd84a;--yink:#101418;--slate:light-dark(#f2f4f6,#181e24);--g1:light-dark(rgba(16,20,24,.035),rgba(255,255,255,.03));--g2:light-dark(rgba(16,20,24,.07),rgba(255,255,255,.06));--sl:light-dark(#3c4650,#7d8a96)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background-color:light-dark(#faf8f3,#101418);background-image:linear-gradient(var(--g2) 1px,transparent 1px),linear-gradient(90deg,var(--g2) 1px,transparent 1px),linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
 img,svg{max-width:100%}
 a{color:inherit}
 h1,h2,h3{font-weight:800;line-height:1.08;margin:0}

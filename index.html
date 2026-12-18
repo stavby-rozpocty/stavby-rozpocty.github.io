@@ -48,11 +48,13 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--y);outline-offset:3px
 .desk{background:var(--slate)}
 .desk svg{display:block;width:100%;height:auto;max-width:1240px;margin-inline:auto}
 .stack{position:relative;max-width:1100px;margin-inline:auto;aspect-ratio:1100/540}
-.pg{position:absolute;width:31%;height:auto;background:#fff;box-shadow:0 18px 40px rgba(16,20,24,.22),0 2px 6px rgba(16,20,24,.12);transition:transform .25s}
-.p1{left:3%;top:9%;transform:rotate(-6deg)}
-.p2{left:34.5%;top:2%;transform:rotate(1.5deg);z-index:2}
-.p3{left:66%;top:8%;transform:rotate(6deg)}
-.pg:hover{transform:rotate(0) scale(1.04);z-index:3}
+.pg{position:absolute;width:25%;height:auto;background:#fff;box-shadow:0 18px 40px rgba(16,20,24,.22),0 2px 6px rgba(16,20,24,.12);transition:transform .25s}
+.p1{left:1%;top:12%;transform:rotate(-7deg)}
+.p2{left:19%;top:4%;transform:rotate(-2.5deg);z-index:1}
+.p3{left:37.5%;top:9%;transform:rotate(1.5deg);z-index:2}
+.p4{left:56%;top:3%;transform:rotate(4deg);z-index:3}
+.p5{left:74%;top:11%;transform:rotate(8deg);z-index:4}
+.pg:hover{transform:rotate(0) scale(1.08);z-index:5}
 @media(prefers-reduced-motion:reduce){.pg{transition:none}}
 @media(max-width:860px){.hero>.in:first-child{grid-template-columns:minmax(0,1fr)}}
 .hero{padding-bottom:clamp(8px,2vw,24px)}
@@ -164,12 +166,14 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band desk" id="ukazka"><div class="in">
   <div class="head">
     <h2>Ukázka rozpočtu</h2>
-    <p>Takhle vypadá výstup z programu BuildPower S: krycí list, rekapitulace dílčích částí a rekapitulace dílů. Údaje o stavbě jsou v ukázce anonymizované.</p>
+    <p>Takhle vypadá výstup z programu BuildPower S: krycí list, rekapitulace dílčích částí, rekapitulace dílů a položkový rozpočet s výkazem výměr. Údaje o stavbě jsou v ukázce anonymizované.</p>
   </div>
   <div class="stack">
     <img class="pg p1" src="img/ukazka-kryci.jpg" width="742" height="1050" alt="Krycí list položkového rozpočtu stavby" loading="lazy">
     <img class="pg p2" src="img/ukazka-rekap-casti.jpg" width="742" height="1050" alt="Rekapitulace dílčích částí rozpočtu" loading="lazy">
     <img class="pg p3" src="img/ukazka-rekap-dilu.jpg" width="742" height="1050" alt="Rekapitulace stavebních dílů" loading="lazy">
+    <img class="pg p4" src="img/ukazka-polozky-1.jpg" width="742" height="1050" alt="Položkový rozpočet s výkazem výměr, strana 1" loading="lazy">
+    <img class="pg p5" src="img/ukazka-polozky-2.jpg" width="742" height="1050" alt="Položkový rozpočet s výkazem výměr, strana 2" loading="lazy">
   </div>
 </div></section>
 

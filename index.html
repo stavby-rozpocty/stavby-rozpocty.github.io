@@ -312,9 +312,9 @@ const DRUH=[
   ['Věže, stožáry, komíny',23350,OP],
   ['Nádrže, jímky, zásobníky, jámy',15905,OP],
   ['Objekty pozemní zvláštní (oplocení, zdi)',16580,DL],
-  ['Komunikace pozemní a zpevněné plochy',3665,PL],
-  ['Vodovodní řad','vod',DL],
-  ['Kanalizační stoka','kan',DL]
+  ['Komunikace pozemní a zpevněné plochy',3665,PL,2],
+  ['Vodovodní řad','vod',DL,1.5],
+  ['Kanalizační stoka','kan',DL,1.5]
 ];
 const DNS=[100,200,300,400,500,600,700,800,900];
 const TRUB={
@@ -347,7 +347,7 @@ function calc(){
   $('mj').textContent=u[0];$('mjl').textContent=u[2];
   $('mjh').textContent=u===OP?'Obestavěný prostor = délka × šířka × výška objektu včetně základů a střechy. Rodinný dům má obvykle 500 až 900 m³.':u===PL?'Plocha komunikace nebo zpevněné plochy v m².':'Délka trasy v metrech.';
   const q=Math.max(0,parseFloat($('mn').value)||0);
-  const ns=q*price, sz=coef(FAZE,'faze')*coef(TYP,'typ');
+  const ns=q*price, sz=coef(FAZE,'faze')*coef(TYP,'typ')*(it[3]||1); // it[3] = násobek ceny rozpočtu pro daný druh
   const rc=Math.round(ns*sz/100)*100;
   $('sz').textContent=(Math.round(sz*1e5)/1e3).toLocaleString('cs-CZ')+' % z odhadovaných nákladů stavby';
   $('ns').textContent=fmt(ns);

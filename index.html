@@ -17,7 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background-color:light-dark(#faf8f3,#101418);background-image:linear-gradient(var(--g2) 1px,transparent 1px),linear-gradient(90deg,var(--g2) 1px,transparent 1px),linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background-color:light-dark(#faf8f3,#101418);background-image:linear-gradient(var(--g2) 1px,transparent 1px),linear-gradient(90deg,var(--g2) 1px,transparent 1px),linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(90deg,var(--g1) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px;color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
 img,svg{max-width:100%}
 a{color:inherit}
 h1,h2,h3{font-weight:800;line-height:1.08;margin:0}
@@ -27,12 +27,12 @@ h3{font-size:19px;line-height:1.25}
 p{margin:0}
 .band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1240px;margin-inline:auto}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);border-bottom:1px solid var(--ink)}
 nav .in{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:none}
 .logo{font-weight:800;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
 .logo i{width:28px;height:28px;background:var(--y);display:inline-block;clip-path:polygon(50% 0,100% 42%,100% 100%,0 100%,0 42%)}
-nav a:not(.logo):not(.btn){text-decoration:none;color:var(--mute);font-weight:500}
-nav a:hover{color:var(--ink)}
+nav a:not(.logo):not(.btn){text-decoration:none;color:inherit;opacity:.75;font-weight:500}
+nav a:hover{opacity:1}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;border-radius:4px}
 .btn.y{background:var(--y);color:var(--yink)}
 .btn.o{background:transparent;color:var(--ink);border:2px solid var(--ink)}

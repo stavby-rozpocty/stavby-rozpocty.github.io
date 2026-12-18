@@ -84,6 +84,33 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--y);outline-offset:3px
 @media(max-width:760px){.contact .in{grid-template-columns:minmax(0,1fr)}}
 footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.calc{background:var(--ink);color:var(--bg)}
+.calc .head p{color:inherit;opacity:.75}
+.cg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}}
+.st{display:grid;gap:22px;counter-reset:k}
+.st fieldset{border:0;margin:0;padding:0;counter-increment:k}
+.st legend{font-weight:800;font-size:17px;margin-bottom:10px;display:flex;align-items:center;gap:10px;padding:0}
+.st legend::before{content:counter(k);display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--y);color:var(--yink);font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid currentColor;border-radius:4px;opacity:.7;cursor:pointer;font-weight:700}
+.seg input:checked+span{background:var(--y);color:var(--yink);border-color:var(--y);opacity:1}
+.seg input:focus-visible+span{outline:3px solid var(--y);outline-offset:3px}
+.calc select,.calc input[type=number]{font:inherit;font-size:16px;min-height:46px;width:100%;max-width:520px;padding:8px 12px;border-radius:4px;border:2px solid transparent;background:var(--bg);color:var(--ink)}
+.calc select:focus-visible,.calc input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.qty{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qty input{max-width:220px!important}
+.qty b{font-size:18px}
+.hint{font-size:14px;opacity:.7;margin-top:6px}
+.res{background:var(--y);color:var(--yink);border-radius:6px;padding:clamp(20px,3vw,32px);position:sticky;top:84px}
+.res h3{font-size:16px;font-weight:700}
+.res .big{font-size:clamp(34px,4.6vw,48px);font-weight:800;line-height:1.05;margin:6px 0 4px}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(16,20,24,.25);font-size:15px}
+.res .row b{text-align:right}
+.res .btn{margin-top:18px;background:#101418;color:#fff}
+.res small{display:block;font-size:13px;margin-top:14px;opacity:.8}
 </style>
 </head>
 <body>
@@ -91,7 +118,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <nav><div class="in">
   <a class="logo" href="#uvod"><i></i>Petr Čížek · rozpočty staveb</a>
   <span class="links" style="display:flex;gap:20px;flex-wrap:wrap">
-    <a href="#sluzby">Služby</a><a href="#postup">Postup</a><a href="#o-mne">O mně</a>
+    <a href="#sluzby">Služby</a><a href="#kalkulacka">Kalkulačka</a><a href="#postup">Postup</a><a href="#o-mne">O mně</a>
   </span>
   <a class="btn y" href="#kontakt">Poptat rozpočet</a>
 </div></nav>
@@ -102,7 +129,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p class="lead">Zpracuji stavební rozpočet pozemní nebo liniové stavby či inženýrských sítí v programu BuildPower S od společnosti RTS podle aktuálně platné cenové soustavy. Zajistím také projektovou dokumentaci a inženýring, tedy vyřízení potřebných povolení.</p>
     <div class="acts">
       <a class="btn" href="#kontakt">Poslat projekt k nacenění</a>
-      <a class="btn o" href="#sluzby">Co umím</a>
+      <a class="btn o" href="#kalkulacka">Spočítat cenu rozpočtu</a>
     </div>
   </div>
   <div class="pic" aria-label="Kresba rodinného domu s rozpočtovou tabulkou">
@@ -164,6 +191,40 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p>Pro stavebníky, investory, obce, projektanty i stavební firmy.</p>
   </div>
   <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band calc" id="kalkulacka"><div class="in">
+  <div class="head">
+    <h2>Kalkulačka ceny rozpočtu</h2>
+    <p>Orientační cena za zpracování rozpočtu podle druhu a velikosti stavby. Náklady stavby vycházejí z cenových ukazatelů ve stavebnictví pro rok 2026.</p>
+  </div>
+  <div class="cg">
+    <form class="st" id="kf" onsubmit="return false">
+      <fieldset><legend>Fáze projektu</legend>
+        <div class="seg" id="faze"></div></fieldset>
+      <fieldset><legend>Druh stavby</legend>
+        <select id="druh" aria-label="Druh stavby"></select>
+        <div id="trub" style="margin-top:10px;display:none;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px">
+          <select id="mat" aria-label="Materiál potrubí"></select>
+          <select id="dn" aria-label="Dimenze potrubí"></select>
+        </div></fieldset>
+      <fieldset><legend>Typ stavby</legend>
+        <div class="seg" id="typ"></div></fieldset>
+      <fieldset><legend id="mjl">Rozsah stavby</legend>
+        <div class="qty"><input type="number" id="mn" min="0" step="1" inputmode="decimal" value="600" aria-labelledby="mjl"><b id="mj">m³</b></div>
+        <p class="hint" id="mjh"></p></fieldset>
+    </form>
+    <aside class="res" aria-live="polite">
+      <h3>Orientační cena rozpočtu</h3>
+      <p class="big" id="rc">0 Kč</p>
+      <p style="font-size:14px" id="sz">0,2 % z odhadovaných nákladů stavby</p>
+      <div class="row" style="margin-top:14px"><span>Odhad nákladů stavby</span><b id="ns">0 Kč</b></div>
+      <div class="row"><span>Rozpětí ±15 %</span><b id="rz">–</b></div>
+      <div class="row"><span>Cenový ukazatel</span><b id="uk">–</b></div>
+      <a class="btn" id="pop" href="mailto:cizek007@seznam.cz">Poptat rozpočet</a>
+      <small>Výpočet je pouze orientační a nezávazný. Ukazatele vyjadřují průměrné základní rozpočtové náklady bez DPH a bez vedlejších rozpočtových nákladů. Skutečná cena stavby se může lišit o 15 % i více. Přesnou cenu za rozpočet vám sdělím po prohlédnutí podkladů.</small>
+    </aside>
+  </div>
 </div></section>
 
 <section class="band alt" id="postup"><div class="in">
@@ -229,6 +290,79 @@ const why=[
 document.getElementById('svc').innerHTML=svc.map(([h,p,s])=>`<article><h3>${h}</h3><p>${p}</p><small>${s}</small></article>`).join('');
 document.getElementById('steps').innerHTML=steps.map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join('');
 document.getElementById('why').innerHTML=why.map(t=>`<li>${t}</li>`).join('');
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const fmt=n=>Math.round(n).toLocaleString('cs-CZ')+' Kč';
+// Koeficienty – lze doladit
+const FAZE=[['studie','Studie',1],['dsp','Stavební povolení',1],['rds','Realizační dokumentace',1]];
+const TYP=[['nov','Novostavba',0.002],['rek','Rekonstrukce',0.003]]; // sazba za rozpočet z nákladů stavby
+const OP=['m³','m³ obestavěného prostoru','Obestavěný prostor stavby'];
+const DL=['m','m délky','Délka'];
+const PL=['m²','m² upravené plochy','Plocha'];
+const DRUH=[
+ ['Budovy pro bydlení',[
+  ['Rodinný dům jednobytový',10475,OP],['Rodinný dům dvoubytový',10580,OP],['Bytový dům',10965,OP],['Chata, rekreační objekt',9445,OP]]],
+ ['Budovy občanské výstavby',[
+  ['Budova pro zdravotní péči',13645,OP],['Škola, školka',12385,OP],['Budova pro kulturu a osvětu',14760,OP],['Budova pro tělovýchovu',13250,OP],
+  ['Administrativní budova, úřad',12255,OP],['Ubytování, hotel, penzion',12075,OP],['Obchod, restaurace',11625,OP],['Budova pro sociální péči',10520,OP],
+  ['Hala občanské výstavby (sportovní, obchodní)',8820,OP]]],
+ ['Výroba, služby a zemědělství',[
+  ['Budova pro výrobu a služby',11810,OP],['Výrobní hala',9320,OP],['Garáže, dílny, servis',8995,OP],['Skladová hala',6275,OP],['Zemědělská hala, stáj',8215,OP],
+  ['Nádrž, jímka ČOV',19625,OP],['Nádrž pozemní, jímka',8680,OP]]],
+ ['Komunikace a plochy',[
+  ['Komunikace, silnice',3440,PL],['Chodník, parkoviště, zpevněná plocha',4300,PL],['Cyklostezka',3805,PL]]],
+ ['Oplocení a zdi',[
+  ['Oplocení',14915,DL],['Opěrná nebo samostatná zeď',22690,DL]]],
+ ['Inženýrské sítě',[
+  ['Vodovodní řad','vod',DL],['Kanalizační stoka','kan',DL]]]
+];
+const DNS=[100,200,300,400,500,600,700,800,900];
+const TRUB={
+ vod:{Plast:[5000,5705,8635,10280,12390,12400,14670,19250,22810],Ocel:[8635,12180,16220,20610,24330,24360,28860,50210,60840],Litina:[8940,11950,12710,17560,17560,28750,39110,60820,68160]},
+ kan:{Plast:[7090,10000,12000,14260],Beton:[5370,8330,12200,15680,17610,22320,25410,27880,27870],Kamenina:[6035,8415,10680,null,18990,22580,24820,28220,28200]}
+};
+const seg=(id,list)=>$(id).innerHTML=list.map(([v,t],i)=>`<label><input type="radio" name="${id}" id="${id}-${v}" value="${v}"${i?'':' checked'}><span>${t}</span></label>`).join('');
+seg('faze',FAZE);seg('typ',TYP);
+const flat=[];
+$('druh').innerHTML=DRUH.map(([g,items])=>`<optgroup label="${g}">`+items.map(it=>{flat.push(it);return `<option value="${flat.length-1}">${it[0]}</option>`}).join('')+'</optgroup>').join('');
+const val=n=>document.querySelector(`input[name=${n}]:checked`).value;
+const coef=(list,n)=>list.find(x=>x[0]===val(n))[2];
+let lastUnit=null;
+function fillPipes(k){
+  const m=$('mat').value, mats=Object.keys(TRUB[k]);
+  $('mat').innerHTML=mats.map(x=>`<option${x===m?' selected':''}>${x}</option>`).join('');
+  const arr=TRUB[k][$('mat').value], d=$('dn').value;
+  $('dn').innerHTML=DNS.map((n,i)=>arr[i]?`<option value="${i}"${String(i)===d?' selected':''}>DN ${n}</option>`:'').join('');
+}
+function calc(){
+  const it=flat[$('druh').value], u=it[2], pipe=typeof it[1]==='string';
+  $('trub').style.display=pipe?'grid':'none';
+  let price=it[1];
+  if(pipe){fillPipes(it[1]);price=TRUB[it[1]][$('mat').value][$('dn').value];}
+  if(lastUnit!==u){
+    if(lastUnit)$('mn').value=u===OP?600:u===PL?200:100;
+    lastUnit=u;
+  }
+  $('mj').textContent=u[0];$('mjl').textContent=u[2];
+  $('mjh').textContent=u===OP?'Obestavěný prostor = délka × šířka × výška objektu včetně základů a střechy. Rodinný dům má obvykle 500 až 900 m³.':u===PL?'Plocha komunikace nebo zpevněné plochy v m².':'Délka trasy v metrech.';
+  const q=Math.max(0,parseFloat($('mn').value)||0);
+  const ns=q*price, sz=coef(TYP,'typ');
+  const rc=Math.round(ns*sz*coef(FAZE,'faze')/100)*100;
+  $('sz').textContent=(sz*100).toLocaleString('cs-CZ')+' % z odhadovaných nákladů stavby';
+  $('ns').textContent=fmt(ns);
+  $('rz').textContent=ns?fmt(ns*.85)+' – '+fmt(ns*1.15):'–';
+  $('uk').textContent=price.toLocaleString('cs-CZ')+' Kč/'+u[0];
+  $('rc').textContent=fmt(rc);
+  const f=FAZE.find(x=>x[0]===val('faze'))[1], t=TYP.find(x=>x[0]===val('typ'))[1];
+  const name=it[0]+(pipe?` (${$('mat').value}, DN ${DNS[$('dn').value]})`:'');
+  const body=`Dobrý den,\n\nmám zájem o zpracování rozpočtu.\n\nFáze: ${f}\nStavba: ${name}\nTyp: ${t}\nRozsah: ${q.toLocaleString('cs-CZ')} ${u[1]}\nOrientační cena z kalkulačky: ${fmt(rc)}\n\n`;
+  $('pop').href='mailto:cizek007@seznam.cz?subject='+encodeURIComponent('Poptávka rozpočtu – '+name)+'&body='+encodeURIComponent(body);
+}
+$('kf').addEventListener('input',calc);$('kf').addEventListener('change',calc);
+calc();
 }
 </script>
 </body>
